@@ -2,8 +2,8 @@ import express from "express";
 import httpError from "./middleware/httpError.js"
 import connectDB from "./config/db.js"
 import dotenv from "dotenv"
-import Userdata from "./model/userData.js";
 import authRouter from "./routes/authRouter.js";
+import  profileRouter from "./routes/profileRoutes.js"
 import passport from "./config/passport.js"
 import session from "express-session"
 dotenv.config({path:"./.env"})
@@ -30,6 +30,7 @@ app.use(passport.initialize())
 app.use(passport.session());
 
 app.use("/auth",authRouter)
+app.use("profile",profileRouter)
 
 
 
