@@ -16,7 +16,7 @@ app.use(session({
     saveUninitialized:false,
     cookie:{
         secure:false,
-        maxAge:24*60*60
+        maxAge:24*60*60*1000
     }
 }))
 
@@ -30,7 +30,7 @@ app.use(passport.initialize())
 app.use(passport.session());
 
 app.use("/auth",authRouter)
-app.use("profile",profileRouter)
+app.use("/profile",profileRouter)
 
 
 
