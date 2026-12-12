@@ -2,12 +2,11 @@ import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
 
- password: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
+password:{
+     type:String,
+     required:true,
+     unique:true
+},
     phone: {
       type: String,
       required: true,
@@ -32,8 +31,8 @@ const userSchema = new mongoose.Schema({
       default: "active",
     }
 
-}{
-    timestamps:true
+},{
+  timestamps:true
 })
 
 const User = mongoose.model("UserData",userSchema)
