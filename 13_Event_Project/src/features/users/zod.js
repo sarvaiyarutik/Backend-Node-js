@@ -1,6 +1,6 @@
-import {email, z} from "zod"
-import { ParseStatus } from "zod/v3";
-
+import {z} from "zod";
+import User from "./userData.js"
+                                                                              
 const userSchema = z.object({
 
     name:z.string().min(3,"name must be at last 3 characters").max(50,"Name cannot exceed 50 characters"),
@@ -10,7 +10,6 @@ const userSchema = z.object({
     role:z.enum(["customer", "admin", "organizer", "staff"]).default("customer"),
     isVerified:z.boolean().default(false),
     isActive:z.enum(["active", "inactive", "disabled"]).default("active")
-    
 
 });
 
