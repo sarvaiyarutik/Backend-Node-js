@@ -1,6 +1,6 @@
 import User from "./userData.js";
 import httpError from "../../../middleware/httpError.js";
-import { success } from "zod";
+import { z } from "zod";
 
 const UserRegister = async(req,res,next)=>{
 
@@ -23,7 +23,33 @@ const UserRegister = async(req,res,next)=>{
         res.status(201).json({success:true,message:"User Data added successfully",register})
 
     } catch (error) {
-        console.log(error.message)
+            return next(new httpError(error.message,500))
+    }
+
+}
+
+
+const login = async(req,res,next)=>{
+
+    try{
+
+        const {email,password} = req.body;
+
+
+        const user = await User.findByCredential(email,password)
+
+            console.log("email :",user)
+
+
+        if(!user){
+            return next(new httpError("Email and password not found",404))
+        }
+
+        res.status(200).json({success:true,message:"User login successfully",user})
+
+    }catch(error){
+            return next(new httpError(error.message,500))
+
     }
 
 }
@@ -46,7 +72,7 @@ const UserRegister = async(req,res,next)=>{
             res.status(201).json({message:"id found ",success:true,ById})
             
         } catch (error) {
-            return next(new httpError(error.message))
+            return next(new httpError(error.message,500))
         }
 
     }
@@ -84,7 +110,7 @@ const UserRegister = async(req,res,next)=>{
              res.status(200).json({
       success: true,
       message: "user updated successfully",
-      UserRegister,
+      UserUpdate,
     });
             
         } catch (error) {
@@ -119,4 +145,4 @@ const UserRegister = async(req,res,next)=>{
 
     }
 
-export default {UserRegister,getById,UpdateUser,deleteUser};
+export default {UserRegister,getById,UpdateUser,deleteUser,login};

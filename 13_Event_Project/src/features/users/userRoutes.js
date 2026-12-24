@@ -10,8 +10,10 @@ Routes.post("/add", validate(userSchema), userController.UserRegister);
 
 Routes.get("/:id",userController.getById)
 
-Routes.put("/UserUpdate/:id",userController.UpdateUser);
+Routes.patch("/UserUpdate/:id",userController.UpdateUser);
 
-Routes.delete("/deleteUser/:id",userController.deleteUser)
+Routes.delete("/deleteUser/:id",userController.deleteUser);
+
+Routes.post("/login",userController.login)
 
 export default Routes;

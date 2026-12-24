@@ -67,6 +67,34 @@ userSchema.pre("save",async function() {
 })
 
 
+userSchema.statics.findByCredential = async function(email,password) {
+
+  try {
+
+    const user =await this.findOne({email});
+
+
+    if(!user){
+      throw new Error("email not found",404)
+
+    }
+
+    const isMatched =await bcrypt.compare(password,user.password);
+
+    if(!isMatched){
+
+      throw new Error("password does not match")
+    }
+
+    return user;
+    
+  } catch (error) {
+    console.log(error.message)
+  }
+  
+}
+
+
 const User = mongoose.model("UserData",userSchema)
 
 export default User;
